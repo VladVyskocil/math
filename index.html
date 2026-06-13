@@ -696,15 +696,16 @@
                 };
 
                 let updatedExisting = false;
-                if (!isCompleted) {
-                    const existingIndex = history.findIndex(item => !item.completed && item.startTimeEpoch === startTime.getTime());
-                    if (existingIndex !== -1) {
-                        history[existingIndex] = newResult; 
-                        updatedExisting = true;
-                    }
+                const existingIndex = history.findIndex(item => item.startTimeEpoch === startTime.getTime());
+
+                if (existingIndex !== -1) {
+                    history[existingIndex] = newResult;
+                    updatedExisting = true;
                 }
 
-                if (!updatedExisting) { history.unshift(newResult); }
+                if (!updatedExisting) {
+                    history.unshift(newResult);
+                }
                 
                 if (history.length > 50) { history = history.slice(0, 50); }
                 
@@ -775,7 +776,12 @@
                     if (typeof unsafe === 'number' || typeof unsafe === 'boolean') return String(unsafe);
                     return '';
                 }
-                return unsafe.replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,"\"").replace(/'/g,"'");
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
             }
             
             function celebrateWin() {
